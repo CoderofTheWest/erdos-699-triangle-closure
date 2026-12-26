@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #699: Full Infinite-Tail Closure (i = 29 and ALL i ≥ 35) under Four Explicit PNT Bounds"
+  description: >-
+    Erdős Problem #699 (Erdős and Szekeres, 1978) asks whether for every 1 ≤ i < j ≤ n / 2 there
+    exists a prime p ≥ i dividing gcd(C(n, i), C(n, j)), and strengthens this to p > i outside a
+    finite exceptional set. The full conjecture remains open (small indices i ∈ {3, …, 28, 30, 31,
+    32, 33, 34} are not closed here). This Lean 4.36.0 + Mathlib formalization proves—with zero
+    custom axioms, zero custom definitions in ChallengeTail.lean, zero sorry, and zero
+    native_decide—that assuming four classical published explicit Prime Number Theorem inequalities
+    supplied explicitly as theorem hypotheses (Rosser–Schoenfeld 1962 Cor. 1: π(x) ≤ 1.25506 x / log x
+    for x ≥ 1800; Thm. 9: θ(x) ≤ 1.01624 x for x ≥ 1800; Thm. 13: ψ(n) - θ(n) ≤ 1.42620 √n for
+    n ≥ 1800; and Dusart 2010 Prop. 6.8: prime in (x, x(1 + 1/(25 log² x))] for x ≥ 396,738):
+    (1) Erdős Problem #699 (weak p ≥ i) holds for i = 29 and ALL i ≥ 35 across every
+    1 ≤ i < j ≤ n / 2; and (2) the strict Erdős–Szekeres strengthening (p > i) holds with zero
+    exceptions for ALL i ≥ 44 plus {35, 36, 38, 39, 40, 41, 42} across every 1 ≤ i < j ≤ n / 2.
+    The finite range i = 29 and 35 ≤ i ≤ 1799 is proved 100% unconditionally without using any PNT
+    hypothesis (registered separately via comparator.json / formalization.yaml), and the infinite
+    tail i ≥ 1800 is closed strictly (p > i) via Master Triangle-Binomial Divisibility, a
+    pure-Mathlib remainder lower bound R_lb(i) ≥ 3.256 (L2.5), a 234-prime stepping-stone chain up
+    to 420,000 plus explicit prime 400,009, and a three-regime analytic closure (2i + 2 ≤ n < 40i,
+    40i ≤ n < i², and n ≥ i²).
+  authors:
+    - "Chris Hunt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Hunt"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B65"
+    - "11A05"
+    - "11N05"
+
+sources:
+  - title: "Master Triangle-Binomial Divisibility, Three-Way Legendre Cancellation, and Infinite-Tail Closure (i = 29 and ALL i ≥ 35) for Erdős Problem #699"
+    authors:
+      - "Chris Hunt"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      This formalization is the first presentation of the infinite-tail closure of Erdős Problem
+      #699 for i = 29 and ALL i ≥ 35 (weak p ≥ i) and ALL i ≥ 44 plus {35, 36, 38, 39, 40, 41, 42}
+      (strict p > i, zero exceptions), conditional solely on four classical published explicit PNT
+      inequalities (Rosser–Schoenfeld 1962 Cor. 1, Thm. 9, Thm. 13; Dusart 2010 Prop. 6.8) passed
+      explicitly as theorem hypotheses with zero custom axioms. A December 26, 2026 search of
+      erdosproblems.com/699 (including its forum and proof-claims pages), the Palomar Registry,
+      google-deepmind/formal-conjectures pull requests, and public GitHub repositories found no
+      prior published or formalized closure below i = 1476 (the sole prior high-index claim is
+      Wouter van Doorn and Stefano Rocca's unreviewed July 25, 2026 manuscript claiming i ≥ 1476
+      via orbit polynomials, discriminants, and external prime-gap tables, without a Lean
+      formalization); wider unpublished or non-indexed literature priority is unknown.
+    author_endorsement: "participated"
+  - title: "Some number theoretic problems on binomial coefficients"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    type: "paper"
+    location: "Austral. Math. Soc. Gaz. 5 (1978), 97–99"
+    relationship: "background"
+    note: >-
+      Origin of Erdős Problem #699 and its strict p > i strengthening outside a finite exceptional
+      set.
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "Richard K. Guy"
+    type: "book"
+    location: "3rd ed., Springer (2004), Problem B31"
+    relationship: "background"
+    note: "Standard problem-book reference for Erdős Problem #699."
+  - title: "Approximate formulas for some functions of prime numbers"
+    authors:
+      - "J. Barkley Rosser"
+      - "Lowell Schoenfeld"
+    type: "paper"
+    location: "Illinois J. Math. 6 (1962), 64–94"
+    relationship: "background"
+    note: >-
+      Source of the first three explicit PNT hypotheses (Cor. 1, Thm. 9, Thm. 13) used on the
+      analytic tail i ≥ 1800 and supplied explicitly as theorem premises in ChallengeTail.lean.
+  - title: "Estimates of some functions over primes without R.H."
+    authors:
+      - "Pierre Dusart"
+    type: "preprint"
+    id: "arXiv:1002.0442"
+    location: "arXiv:1002.0442 (2010), Proposition 6.8"
+    relationship: "background"
+    note: >-
+      Source of the fourth explicit PNT hypothesis (prime in (x, x(1 + 1/(25 log² x))] for
+      x ≥ 396,738) used on the short-interval tail n - i ≥ 396,738 and supplied explicitly as a
+      theorem premise in ChallengeTail.lean.
+  - title: "Erdős Problem #699, discussion thread, and proof claims"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/699"
+    location: "Problem #699, forum thread, and proof claims (accessed 2026-12-26)"
+    relationship: "background"
+    note: >-
+      Catalogues Erdős Problem #699, Price's accepted proof for j ≤ 3i/2 or n = 2j, and the
+      pending July 25, 2026 proof claim by Wouter van Doorn and Stefano Rocca for i ≥ 1476.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/699.lean"
+    relationship: "builds-on"
+    note: >-
+      The compared declarations specialize Erdos699.erdos_699 and
+      Erdos699.erdos_szekeres_strengthening verbatim from google-deepmind/formal-conjectures to
+      i = 29 ∨ 35 ≤ i (weak) and 44 ≤ i ∨ i ∈ {35, 36, 38..42} (strict), parameterized explicitly
+      by the four classical Rosser–Schoenfeld (1962) and Dusart (2010) PNT bounds.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000020&version=1"
+    relationship: "other"
+    note: >-
+      Formalizes the classical large-n quadratic bound j^2 < n (Erdos699.erdos_699.variants.of_sq_lt)
+      but does not close any index i across all n, j.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000063&version=1"
+    relationship: "other"
+    note: >-
+      Formalizes 15 partial regimes (i ≤ 2, j^2 < n, boundary 2j ≤ n ≤ 2j + 1, linear/Farey/subpower
+      bands, and i = 3 reductions) but does not close any fixed index i ≥ 3 across all (n, j).
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000053&version=2"
+    relationship: "other"
+    note: >-
+      Formalizes uniform prime-divisor criteria, index-3 and index-4 row families, and upstream
+      reductions for Erdős #699; does not close any index i ≥ 3 across all (n, j).
+  - id: "https://github.com/CoderofTheWest/erdos-699-subquadratic"
+    relationship: "other"
+    note: >-
+      Companion formalization by the same author proving the global unconditional sub-quadratic
+      counterexample bound n^15 < 125^15 · j^29 across all 1 ≤ i < j ≤ n / 2.
+
+status:
+  scope: >-
+    Both compared theorems in ChallengeTail.lean / SolutionTail.lean are proved in Lean 4.36.0 +
+    Mathlib with zero sorry, zero native_decide, zero custom axioms, and zero custom definitions.
+    They are conditional ONLY on the four classical published explicit Prime Number Theorem
+    inequalities of Rosser–Schoenfeld (1962, Cor. 1, Thm. 9, Thm. 13) and Dusart (2010, Prop. 6.8),
+    which are written out verbatim in standard Mathlib primitives as explicit theorem hypotheses
+    and are used ONLY for i ≥ 1800. The range i = 29 and 35 ≤ i ≤ 1799 is proved 100%
+    unconditionally without invoking any of the four hypotheses (submitted separately via
+    comparator.json / formalization.yaml). Small indices i ∈ {3, …, 28, 30, 31, 32, 33, 34} and
+    the full conjecture remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos699.erdos_699.variants.of_29_or_ge_35_of_explicit_pnt"
+      file: "SolutionTail.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator-tail.json"
+    - declaration: "Erdos699.erdos_szekeres_strengthening.variants.of_ge_44_of_explicit_pnt"
+      file: "SolutionTail.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator-tail.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google Antigravity)"
+      framework: "Interactive agent-assisted mathematical exploration and Lean 4 formalization workflow"
+      tool_setup: >-
+        AI-assisted research and formalization directed by Chris Hunt: the agent helped discover
+        the Master Triangle-Binomial Divisibility identity, the L2.5 symmetric remainder lower bound
+        R_lb(i) ≥ +3.256, the three-regime analytic tail closure for i ≥ 1800, and the Joint
+        Mod-p^M Three-Way Legendre Cancellation closures for i = 29 and 35 ≤ i ≤ 1799, authored the
+        Lean 4.36.0 modules, and compiled and audited them against Mathlib v4.36.0 with zero
+        warnings and locked-statement axiom checks.
+      cost:
+        wall_time: "approximately one day of interactive exploration and formalization (Dec 2026)"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac (local Lean 4.36.0 + Mathlib builds)"
+      prompting_notes: >-
+        Built modularly on top of Erdos699Track2A.lean (unconditional closure of {29} ∪ [35, 1799]):
+        Erdos699Track2B.lean proves L2_5_R_lb_ge_1800 and L2_5_phi_lb_1800 purely in Mathlib, then
+        proves L2_6_analytic_tail_closure (strict p > i for all i ≥ 1800) via a 3-regime split
+        (2i + 2 ≤ n < 40i via 234-prime chain + prime 400,009 + Dusart 2010; 40i ≤ n < i² via RS62
+        Thm. 9 & Thm. 13 concavity split on [√40, √i]; n ≥ i² via RS62 Cor. 1), and stitches both
+        ranges into the weak and strict infinite-tail exports.
+  spend_usd: "subscription-based"
+  notes: >-
+    Chris Hunt conceived the project, directed the research strategy and verification requirements,
+    and takes human responsibility for the submission. All Lean 4 proof terms were generated with
+    AI assistance and checked directly by the Lean 4.36.0 kernel without native_decide.
+
+fidelity:
+  divergences: >-
+    Relative to google-deepmind/formal-conjectures, ChallengeTail.lean reproduces Erdos699.erdos_699
+    and the body of Erdos699.erdos_szekeres_strengthening (with empty exceptional set E = ∅)
+    quantifier-for-quantifier, adding the index-range hypotheses (i = 29 ∨ 35 ≤ i and
+    44 ≤ i ∨ i ∈ {35, 36, 38..42}) and explicitly passing the four classical published explicit
+    PNT bounds (Rosser–Schoenfeld 1962 Cor. 1, Thm. 9, Thm. 13; Dusart 2010 Prop. 6.8) as pure
+    Mathlib theorem hypotheses rather than axioms.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Automated Lean 4.36.0 kernel & locked-statement axiom audit (AxiomAudit.lean)"
+  notes: >-
+    Every declaration in Erdos699Track2A.lean, Erdos699Track2B.lean, and SolutionTail.lean was
+    verified directly by the Lean 4.36.0 kernel with zero errors, zero warnings, zero
+    sorry/native_decide/set_option, and only standard axioms [propext, Classical.choice,
+    Quot.sound]. ChallengeTail.lean and SolutionTail.lean were checked for exact definitional type
+    equality. No independent human mathematician has peer-reviewed the proof yet.
+
+alignment:
+  namespace: "Erdos699"
+  statements:
+    - source: "Full infinite weak Erdős #699 closure for i = 29 and ALL i ≥ 35 under four explicit PNT bounds"
+      lean: "Erdos699.erdos_699.variants.of_29_or_ge_35_of_explicit_pnt"
+      module: "SolutionTail"
+      status: "proved"
+      note: >-
+        Combines the 100% unconditional finite closure of {29} ∪ [35, 1799] (Erdos699Track2A) with
+        the strict analytic tail closure for all i ≥ 1800 (L2_6_analytic_tail_closure) parameterized
+        explicitly by Rosser–Schoenfeld (1962) Cor. 1, Thm. 9, Thm. 13 and Dusart (2010) Prop. 6.8.
+    - source: "Full infinite strict Erdős–Szekeres strengthening (p > i, zero exceptions) for ALL i ≥ 44 and {35, 36, 38, 39, 40, 41, 42} under four explicit PNT bounds"
+      lean: "Erdos699.erdos_szekeres_strengthening.variants.of_ge_44_of_explicit_pnt"
+      module: "SolutionTail"
+      status: "proved"
+      note: >-
+        Combines the 100% unconditional strict closure on [44, 1799] ∪ {35, 36, 38..42} with the
+        strict analytic tail closure L2_6_analytic_tail_closure for all i ≥ 1800.
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0); google-deepmind/formal-conjectures for the upstream formal statements of
+  Erdős Problem #699.

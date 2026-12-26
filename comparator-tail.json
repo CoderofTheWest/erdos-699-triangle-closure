@@ -1,0 +1,10 @@
+{
+  "challenge_module": "ChallengeTail",
+  "solution_module": "SolutionTail",
+  "theorem_names": [
+    "Erdos699.erdos_699.variants.of_29_or_ge_35_of_explicit_pnt",
+    "Erdos699.erdos_szekeres_strengthening.variants.of_ge_44_of_explicit_pnt"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,56 @@
+name: Lean build and axiom audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean-action@v1
+
+      - name: Syntactic, PNT-isolation, and Axiom audit
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          for fname in ["Erdos699Track2A.lean", "Erdos699Track2B.lean", "Solution.lean", "SolutionTail.lean", "AxiomAudit.lean"]:
+              src = Path(fname).read_text(encoding="utf-8")
+              cleaned = re.sub(r"/-.*?-/", "", src, flags=re.S)
+              cleaned = re.sub(r"--[^\n]*", "", cleaned)
+              for pat in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\baxiom\b", r"\bopaque\b", r"\bunsafe\b", r"\bset_option\b"]:
+                  if re.search(pat, cleaned):
+                      sys.exit(f"Forbidden token {pat} found in {fname}")
+          t2a = Path("Erdos699Track2A.lean").read_text(encoding="utf-8")
+          if "ExplicitPNTBounds" in t2a or "chebyshevPi" in t2a:
+              sys.exit("Track 2A must remain 100% PNT-free")
+          print("Syntactic & PNT-isolation audit: PASS")
+          PY
+          lake env lean AxiomAudit.lean 2>&1 | tee axiom-audit.txt
+          python3 - <<'PY'
+          import re, sys
+          text = open("axiom-audit.txt").read()
+          expected = len(re.findall(r"^#print axioms", open("AxiomAudit.lean").read(), re.M))
+          standard = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, re.S)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = []
+          for name, axs in found:
+              extra = {a.strip() for a in axs.replace("\n", " ").split(",") if a.strip()} - standard
+              print(f"{name}: {'OK' if not extra else 'NONSTANDARD ' + ', '.join(sorted(extra))}")
+              if extra:
+                  bad.append(name)
+          if len(found) != expected:
+              sys.exit(f"Expected {expected} audited theorems, found {len(found)}")
+          if bad or re.search(r":\d+:\d+: error", text):
+              sys.exit("Axiom audit failed")
+          print(f"All {expected} audited theorems use only propext, Classical.choice, Quot.sound.")
+          PY

@@ -1,0 +1,49 @@
+name = "Erdos699TriangleClosure"
+version = "0.1.0"
+defaultTargets = [
+  "Erdos699Track2A",
+  "Erdos699Track2B",
+  "Challenge",
+  "Solution",
+  "ChallengeTail",
+  "SolutionTail",
+  "AxiomAudit",
+]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos699Track2A"
+roots = ["Erdos699Track2A"]
+
+[[lean_lib]]
+name = "Erdos699Track2B"
+roots = ["Erdos699Track2B"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "ChallengeTail"
+roots = ["ChallengeTail"]
+
+[[lean_lib]]
+name = "SolutionTail"
+roots = ["SolutionTail"]
+
+[[lean_lib]]
+name = "AxiomAudit"
+roots = ["AxiomAudit"]

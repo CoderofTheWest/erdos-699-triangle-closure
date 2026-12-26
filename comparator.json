@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos699.erdos_699.variants.of_29_or_35_to_1799",
+    "Erdos699.erdos_szekeres_strengthening.variants.of_44_to_1799"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

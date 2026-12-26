@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #699: Unconditional Pure-Mathlib Closure for i = 29 and 35 ≤ i ≤ 1799"
+  description: >-
+    Erdős Problem #699 (Erdős and Szekeres, 1978) asks whether for every 1 ≤ i < j ≤ n / 2 there
+    exists a prime p ≥ i dividing gcd(C(n, i), C(n, j)), and strengthens this to p > i outside a
+    finite exceptional set. The full conjecture remains open (small indices i ∈ {3, …, 28, 30, 31,
+    32, 33, 34} are not closed here). This standalone Lean 4.36.0 + Mathlib formalization proves
+    100% unconditionally—using only standard Mathlib primitives, zero custom definitions, zero
+    external Prime Number Theorem hypotheses, and zero native_decide—that: (1) Erdős Problem #699
+    (weak p ≥ i) holds for every 1 ≤ i < j ≤ n / 2 with i = 29 or 35 ≤ i ≤ 1799 (1,766 indices
+    closed completely with no restriction on j or n); and (2) the strict Erdős–Szekeres
+    strengthening (p > i) holds with zero exceptions for every 1 ≤ i < j ≤ n / 2 with
+    44 ≤ i ≤ 1799 or i ∈ {35, 36, 38, 39, 40, 41, 42} (1,763 indices closed strictly). The proof
+    introduces a Master Triangle-Binomial Divisibility identity over a barycentric carry-propagation
+    cell decomposition, coupled with Joint Mod-p^M Three-Way Legendre Cancellation (level-1 prime
+    annihilation and exact piecewise-linear prime valuation profiles), certified fixed-point atanh
+    logarithm brackets, Robbins factorial and superfactorial bounds, and pure-kernel stepping-stone
+    prime chains up to 426,409. A companion Comparator configuration in the same repository
+    (comparator-tail.json / tail/formalization.yaml) extends both closures to the full infinite
+    tail i ≥ 35 (weak) and i ≥ 44 (strict) conditional on four published explicit PNT inequalities.
+  authors:
+    - "Chris Hunt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Hunt"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B65"
+    - "11A05"
+
+sources:
+  - title: "Master Triangle-Binomial Divisibility and Three-Way Legendre Cancellation for Erdős Problem #699 (i = 29 and 35 ≤ i ≤ 1799)"
+    authors:
+      - "Chris Hunt"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      This formalization is the first presentation of the Master Triangle-Binomial Divisibility
+      plus Joint Mod-p^M Three-Way Legendre Cancellation method closing i = 29 and 35 ≤ i ≤ 1799
+      unconditionally (weak p ≥ i) and 44 ≤ i ≤ 1799 plus {35, 36, 38, 39, 40, 41, 42} strictly
+      (p > i, zero exceptions) in pure Lean 4.36.0 + Mathlib with zero external PNT inputs. A
+      December 26, 2026 search of erdosproblems.com/699 (including its forum and proof-claims
+      pages), the Palomar Registry, google-deepmind/formal-conjectures pull requests, and public
+      GitHub repositories found no prior published or formalized closure below i = 1476 (the sole
+      prior high-index claim is Wouter van Doorn and Stefano Rocca's unreviewed July 25, 2026
+      manuscript claiming i ≥ 1476 via orbit polynomials, discriminants, and external prime-gap
+      tables, without a Lean formalization); wider unpublished or non-indexed literature priority
+      is unknown.
+    author_endorsement: "participated"
+  - title: "Some number theoretic problems on binomial coefficients"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    type: "paper"
+    location: "Austral. Math. Soc. Gaz. 5 (1978), 97–99"
+    relationship: "background"
+    note: >-
+      Origin of Erdős Problem #699 and its strict p > i strengthening outside a finite exceptional
+      set.
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "Richard K. Guy"
+    type: "book"
+    location: "3rd ed., Springer (2004), Problem B31"
+    relationship: "background"
+    note: "Standard problem-book reference for Erdős Problem #699."
+  - title: "Erdős Problem #699, discussion thread, and proof claims"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/699"
+    location: "Problem #699, forum thread, and proof claims (accessed 2026-12-26)"
+    relationship: "background"
+    note: >-
+      Catalogues Erdős Problem #699, Price's accepted proof for j ≤ 3i/2 or n = 2j, and the
+      pending July 25, 2026 proof claim by Wouter van Doorn and Stefano Rocca for i ≥ 1476.
+  - title: "A Remark on Stirling's Formula"
+    authors:
+      - "Herbert Robbins"
+    type: "paper"
+    location: "Amer. Math. Monthly 62 (1955), 26–29"
+    relationship: "background"
+    note: >-
+      Source of the classical upper bound log(m!) ≤ (m + 1/2) log m - m + (1/2) log(2π) + 1/(12m),
+      proved from scratch in pure Mathlib as Erdos699Track2.robbins_log_factorial_le.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/699.lean"
+    relationship: "builds-on"
+    note: >-
+      The compared declarations specialize Erdos699.erdos_699 and
+      Erdos699.erdos_szekeres_strengthening verbatim from google-deepmind/formal-conjectures to
+      i = 29 ∨ (35 ≤ i ∧ i ≤ 1799) (weak) and (44 ≤ i ∧ i ≤ 1799) ∨ i ∈ {35, 36, 38..42} (strict).
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000020&version=1"
+    relationship: "other"
+    note: >-
+      Formalizes the classical large-n quadratic bound j^2 < n (Erdos699.erdos_699.variants.of_sq_lt)
+      but does not close any index i across all n, j.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000063&version=1"
+    relationship: "other"
+    note: >-
+      Formalizes 15 partial regimes (i ≤ 2, j^2 < n, boundary 2j ≤ n ≤ 2j + 1, linear/Farey/subpower
+      bands, and i = 3 reductions) but does not close any fixed index i ≥ 3 across all (n, j).
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000053&version=2"
+    relationship: "other"
+    note: >-
+      Formalizes uniform prime-divisor criteria, index-3 and index-4 row families, and upstream
+      reductions for Erdős #699; does not close any index i ≥ 3 across all (n, j).
+  - id: "https://github.com/CoderofTheWest/erdos-699-subquadratic"
+    relationship: "other"
+    note: >-
+      Companion formalization by the same author proving the global unconditional sub-quadratic
+      counterexample bound n^15 < 125^15 · j^29 across all 1 ≤ i < j ≤ n / 2.
+
+status:
+  scope: >-
+    Both compared theorems in Challenge.lean / Solution.lean are proved 100% unconditionally in
+    pure Lean 4.36.0 + Mathlib with zero sorry, zero native_decide, zero custom axioms, and zero
+    external analytic or PNT assumptions. They close weak p ≥ i for all 1,766 indices in
+    {29} ∪ [35, 1799] and strict p > i (with zero exceptional triples) for all 1,763 indices in
+    [44, 1799] ∪ {35, 36, 38, 39, 40, 41, 42}, across every admissible (n, j) with
+    1 ≤ i < j ≤ n / 2. Indices i ≥ 1800 are handled in the companion entry comparator-tail.json /
+    tail/formalization.yaml (conditional on four published explicit PNT bounds). Small indices
+    i ∈ {3, …, 28, 30, 31, 32, 33, 34} and the full conjecture remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos699.erdos_699.variants.of_29_or_35_to_1799"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos699.erdos_szekeres_strengthening.variants.of_44_to_1799"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google Antigravity)"
+      framework: "Interactive agent-assisted mathematical exploration and Lean 4 formalization workflow"
+      tool_setup: >-
+        AI-assisted research and formalization directed by Chris Hunt: the agent helped discover
+        the Master Triangle-Binomial Divisibility identity, barycentric carry-propagation cell
+        decomposition, and Joint Mod-p^M Three-Way Legendre Cancellation bounds, authored the
+        pure-kernel Lean 4.36.0 modules (including certified fixed-point atanh log brackets and
+        chunked trial-division stepping-stone prime chains), and compiled and audited them against
+        Mathlib v4.36.0 with zero warnings and locked-statement axiom checks.
+      cost:
+        wall_time: "approximately one day of interactive exploration and formalization (Dec 2026)"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac (local Lean 4.36.0 + Mathlib builds)"
+      prompting_notes: >-
+        Four-stage unconditional DAG inside Erdos699Track2A.lean: (T0) certified atanh log
+        brackets, Robbins factorial bound, superfactorial lower bound, and chunked trial-division
+        prime-chain verifier; (T1) barycentric carry-propagation cell decomposition and Master
+        Triangle-Binomial Divisibility plus (n - i, n] prime exclusion; (T2) Joint Mod-p^M
+        Three-Way Legendre Cancellation, sharp level-1 annihilation, piecewise-linear valuation
+        profiles, and general L2.5 lower bound; (T3) pure-kernel finite-range closure via 25
+        zero-table blocks on [114, 1799], 80 slim valuation profiles on {29} ∪ [35, 113], and 3
+        stepping-stone prime chains.
+  spend_usd: "subscription-based"
+  notes: >-
+    Chris Hunt conceived the project, directed the research strategy and verification requirements,
+    and takes human responsibility for the submission. All Lean 4 proof terms were generated with
+    AI assistance and checked directly by the Lean 4.36.0 kernel without native_decide.
+
+fidelity:
+  divergences: >-
+    None relative to google-deepmind/formal-conjectures: Challenge.lean reproduces Erdos699.erdos_699
+    and the body of Erdos699.erdos_szekeres_strengthening (with empty exceptional set E = ∅)
+    quantifier-for-quantifier, adding only the index-range hypotheses i = 29 ∨ (35 ≤ i ∧ i ≤ 1799)
+    and (44 ≤ i ∧ i ≤ 1799) ∨ i ∈ {35, 36, 38, 39, 40, 41, 42}.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Automated Lean 4.36.0 kernel & locked-statement axiom audit (AxiomAudit.lean)"
+  notes: >-
+    Every declaration in Erdos699Track2A.lean and Solution.lean was verified directly by the Lean
+    4.36.0 kernel with zero errors, zero warnings, zero sorry/native_decide/set_option, and only
+    standard axioms [propext, Classical.choice, Quot.sound]. Challenge.lean and Solution.lean were
+    checked for exact definitional type equality. No independent human mathematician has
+    peer-reviewed the proof yet.
+
+alignment:
+  namespace: "Erdos699"
+  statements:
+    - source: "Unconditional weak Erdős #699 closure for i = 29 and 35 ≤ i ≤ 1799"
+      lean: "Erdos699.erdos_699.variants.of_29_or_35_to_1799"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Stitches pure-kernel closures of i = 29, 35 ≤ i ≤ 113 (80 slim Joint Mod-p^M Three-Way
+        Legendre profiles + prime chains), and 114 ≤ i ≤ 1799 (25 zero-table coarse-grid blocks
+        at N0 = 42,000 + prime chain). Zero PNT hypotheses.
+    - source: "Unconditional strict Erdős–Szekeres strengthening (p > i, zero exceptions) for 44 ≤ i ≤ 1799 and {35, 36, 38, 39, 40, 41, 42}"
+      lean: "Erdos699.erdos_szekeres_strengthening.variants.of_44_to_1799"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Strict p > i closure across all 1,763 listed indices (for composite i, p ≥ i automatically
+        forces p > i; for primes i ≥ 47, direct strict-mode profiles and blocks establish p > i).
+        Zero PNT hypotheses.
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0); google-deepmind/formal-conjectures for the upstream formal statements of
+  Erdős Problem #699.
